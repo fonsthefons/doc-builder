@@ -1,31 +1,18 @@
 #!/usr/bin/env bash
 # Installs Typst (if missing) and the `newdoc` and `finishdoc` commands. Safe to re-run.
-set -euo pipefail
+set -uo pipefail
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BIN="$HOME/.local/bin"
 
+# The shared install helpers and the panel behind ./ui.sh live in ../toolbox
+[ -d "$DIR/../toolbox" ] || git clone git@github.com:fonsthefons/toolbox.git "$DIR/../toolbox" || exit 1
+. "$DIR/../toolbox/scripts/install-lib.sh"
+
 command -v python3 >/dev/null || { echo "python3 is required: https://www.python.org/downloads/"; exit 1; }
 
-if ! command -v typst >/dev/null; then
-  if command -v brew >/dev/null; then
-    brew install typst
-  else
-    echo "warning: Typst not found and Homebrew unavailable. Install it: https://github.com/typst/typst#installation"
-  fi
-fi
-
-if ! command -v aspell >/dev/null; then
-  if command -v brew >/dev/null; then
-    brew install aspell  # spellcheck for finishdoc; includes dictionaries for most languages
-  else
-    echo "warning: aspell not found; finishdoc will skip the spellcheck. Install it: http://aspell.net/"
-  fi
-fi
-
-# ui.sh (the browser page) needs the task page from toolbox next to this repo.
-[ -d "$DIR/../toolbox" ] || git clone git@github.com:fonsthefons/toolbox.git "$DIR/../toolbox" \
-  || echo "warning: could not clone toolbox; ./ui.sh will not work until it is in ../toolbox"
+need_brew typst
+need_brew aspell  # spellcheck for finishdoc
 
 chmod +x "$DIR/ui.sh" "$DIR/new_doc.py" "$DIR/finish_doc.py" "$DIR/fill_slides.py"
 mkdir -p "$BIN"
@@ -52,3 +39,4 @@ Extra steps (by hand, only for what you use):
   • Live preview while editing: the "Tinymist Typst" extension in Cursor / VS Code.
   • Spellcheck in other languages: aspell includes most; check with `aspell dicts`.
 EOF
+summary
