@@ -23,9 +23,9 @@ if ! command -v aspell >/dev/null; then
   fi
 fi
 
-# ui.sh (the browser page) needs the control-panel engine next to this repo.
-[ -d "$DIR/../control-panel" ] || git clone git@github.com:fonsthefons/control-panel.git "$DIR/../control-panel" \
-  || echo "warning: could not clone control-panel; ./ui.sh will not work until it is in ../control-panel"
+# ui.sh (the browser page) needs the task page from toolbox next to this repo.
+[ -d "$DIR/../toolbox" ] || git clone git@github.com:fonsthefons/toolbox.git "$DIR/../toolbox" \
+  || echo "warning: could not clone toolbox; ./ui.sh will not work until it is in ../toolbox"
 
 chmod +x "$DIR/ui.sh" "$DIR/new_doc.py" "$DIR/finish_doc.py" "$DIR/fill_slides.py"
 mkdir -p "$BIN"

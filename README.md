@@ -18,7 +18,7 @@ An interactive command that creates a ready-to-edit [Typst](https://typst.app) d
 
 ## Browser page
 
-`./ui.sh` shows finishing a document and writing or rebuilding slides as task cards in a browser page (needs `../control-panel`, which `./install.sh` clones).
+`./ui.sh` shows finishing a document and writing or rebuilding slides as task cards in a browser page (needs `../toolbox`, which `./install.sh` clones).
 `newdoc` asks questions as you go, so it stays on the command line.
 Check the task file with `./ui.sh --check`.
 
