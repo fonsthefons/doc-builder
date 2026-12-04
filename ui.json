@@ -34,6 +34,7 @@
       "steps": ["Pick the presentation's folder.", "It is rebuilt from the folder's slides.json."],
       "show": ["folder"],
       "fixed": {"build": true},
+      "intended": {"--build": "this task is the no-LLM rebuild"},
       "fields": {"folder": {"label": "Presentation folder", "dir": "docs/slides"}}
     }
   ]
