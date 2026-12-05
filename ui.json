@@ -13,7 +13,7 @@
       "command": "",
       "steps": ["Pick the document's folder.", "Tick PDF/A if your submission needs the archival format.", "Problems are listed with line numbers; fix them and run again."],
       "show": ["path", "pdfa"],
-      "fields": {"path": {"label": "Document folder", "dir": "docs/docs"}, "pdfa": {"label": "PDF/A-2b (archival)"}}
+      "fields": {"path": {"label": "Document folder", "pick": "folder", "dir": "docs/docs"}, "pdfa": {"label": "PDF/A-2b (archival)"}}
     },
     {
       "id": "fill",
@@ -23,7 +23,7 @@
       "command": "",
       "steps": ["Pick the presentation's folder (made with newdoc).", "Pick your notes file, or leave it empty to use slides.txt in the folder."],
       "show": ["folder", "notes"],
-      "fields": {"folder": {"label": "Presentation folder", "dir": "docs/slides"}, "notes": {"label": "Notes file", "dir": "docs/slides"}}
+      "fields": {"folder": {"label": "Presentation folder", "pick": "folder", "dir": "docs/slides"}, "notes": {"label": "Notes file", "dir": "docs/slides"}}
     },
     {
       "id": "build",
@@ -35,7 +35,7 @@
       "show": ["folder"],
       "fixed": {"build": true},
       "intended": {"--build": "this task is the no-LLM rebuild"},
-      "fields": {"folder": {"label": "Presentation folder", "dir": "docs/slides"}}
+      "fields": {"folder": {"label": "Presentation folder", "pick": "folder", "dir": "docs/slides"}}
     }
   ]
 }
